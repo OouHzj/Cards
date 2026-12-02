@@ -12096,7 +12096,7 @@ const paintCell=(cell,tier)=>{cell.classList.toggle('ur',tier===4);cell.style.ba
 // the market opens at level 2 and gifts at level 3
 function renderDock(){
   let changed=!renderDock.ready;
-  const shown=[['marketButton',2],['giftButton',3]].map(([id,need])=>{const el=byId(id),open=levelShown.lv>=need;if(el.hidden===open){changed=true;if(open&&renderDock.ready)el.classList.add('unlock');el.hidden=!open;}return open;});
+  const shown=[['marketButton',1],['giftButton',1]].map(([id,need])=>{const el=byId(id),open=levelShown.lv>=need;if(el.hidden===open){changed=true;if(open&&renderDock.ready)el.classList.add('unlock');el.hidden=!open;}return open;});
   if(changed){document.querySelector('.home-entries').style.gridTemplateColumns=`repeat(${3+Number(shown[0])},1fr)`;renderDock.ready=true;
     if(typeof fitDock==='function')requestAnimationFrame(fitDock);}
 
